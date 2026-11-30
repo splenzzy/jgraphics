@@ -1,0 +1,6 @@
+{
+  "name": "J Graphics",
+  "description": "High quality commercial printing, custom product packaging, event souvenirs, and illuminated 3D signage fabrication studio in Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
