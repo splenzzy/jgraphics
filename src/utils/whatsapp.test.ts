@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   buildServiceWhatsAppUrl,
   buildWhatsAppUrl,
@@ -119,4 +121,44 @@ test('PRODUCTION_VIDEOS exposes all unique studio MP4 clips with valid service c
   assert.ok(PRODUCTION_VIDEOS.every((clip) => isVideoItem(clip)));
   assert.ok(PRODUCTION_VIDEOS.every((clip) => clip.video?.startsWith('/portfolio/') && clip.video?.endsWith('.mp4')));
   assert.ok(PRODUCTION_VIDEOS.every((clip) => SERVICES.some((s) => s.title === clip.serviceCategory)));
+});
+
+test('PORTFOLIO_ITEMS all define descriptive alt text for image search indexing', () => {
+  assert.ok(PORTFOLIO_ITEMS.length > 0);
+  for (const item of PORTFOLIO_ITEMS) {
+    assert.equal(typeof item.alt, 'string');
+    assert.ok(
+      item.alt.trim().length >= 15,
+      `Expected descriptive alt text (>= 15 chars) for portfolio item ${item.id}`
+    );
+  }
+});
+
+test('SEO assets (robots.txt, sitemap.xml, index.html metadata and JSON-LD) are valid for Search Console', () => {
+  const rootDir = process.cwd();
+  const robotsTxt = fs.readFileSync(path.join(rootDir, 'public/robots.txt'), 'utf8');
+  assert.match(robotsTxt, /User-agent:\s*\*/);
+  assert.match(robotsTxt, /Allow:\s*\//);
+  assert.match(robotsTxt, /Sitemap:\s*https:\/\/jgraphics\.vercel\.app\/sitemap\.xml/);
+
+  const sitemapXml = fs.readFileSync(path.join(rootDir, 'public/sitemap.xml'), 'utf8');
+  assert.match(sitemapXml, /<loc>https:\/\/jgraphics\.vercel\.app\/<\/loc>/);
+  assert.match(sitemapXml, /<changefreq>weekly<\/changefreq>/);
+  assert.match(sitemapXml, /<priority>1\.0<\/priority>/);
+
+  const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  assert.match(indexHtml, /<title>J Graphics — Commercial Print, Packaging &amp; 3D Signage<\/title>/);
+  assert.match(indexHtml, /<link rel="canonical" href="https:\/\/jgraphics\.vercel\.app\/" \/>/);
+  assert.match(indexHtml, /property="og:image"[\s\S]*https:\/\/jgraphics\.vercel\.app\/portfolio\//);
+  assert.match(indexHtml, /name="twitter:card" content="summary_large_image"/);
+
+  const jsonLdMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(jsonLdMatch, 'Expected JSON-LD script in index.html');
+  const schema = JSON.parse(jsonLdMatch[1]);
+  assert.deepEqual(schema['@type'], ['LocalBusiness', 'ProfessionalService']);
+  assert.equal(schema.name, 'J Graphics');
+  assert.equal(schema.url, 'https://jgraphics.vercel.app/');
+  assert.equal(schema.address?.addressLocality, 'Suleja');
+  assert.equal(schema.address?.addressRegion, 'Niger State');
+  assert.equal(schema.address?.addressCountry, 'NG');
 });

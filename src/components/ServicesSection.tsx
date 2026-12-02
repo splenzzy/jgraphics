@@ -133,7 +133,7 @@ export function ServicesSection() {
           ) : (
             <StudioImage
               src={item.image || ''}
-              alt={item.alt}
+              alt={item.alt || `${item.title} — ${item.subtitle} by J Graphics`}
               fallbackTitle={item.title}
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             />
@@ -542,7 +542,7 @@ export function ServicesSection() {
               ) : (
                 <StudioImage
                   src={inspectedItem.image || ''}
-                  alt={inspectedItem.alt}
+                  alt={inspectedItem.alt || `${inspectedItem.title} — ${inspectedItem.subtitle} by J Graphics`}
                   fallbackTitle={inspectedItem.title}
                   className="w-full max-h-[60vh] object-contain"
                 />
