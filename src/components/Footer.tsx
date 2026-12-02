@@ -36,6 +36,11 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="#about-us" className="hover:text-[#FACC15] transition-colors">
+                  About Us
+                </a>
+              </li>
+              <li>
                 <a href="#why-us" className="hover:text-[#FACC15] transition-colors">
                   Why Choose Us
                 </a>

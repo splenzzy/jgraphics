@@ -74,7 +74,7 @@ export function ServicesSection() {
   const scrollTrack = (trackKey: string, direction: 'left' | 'right') => {
     const track = trackRefs.current[trackKey];
     if (!track) return;
-    const step = Math.max(284, Math.round(track.clientWidth * 0.7));
+    const step = Math.max(266, Math.round(track.clientWidth * 0.7));
     const offset = direction === 'left' ? -step : step;
     track.scrollBy({ left: offset, behavior: 'smooth' });
   };
@@ -117,9 +117,9 @@ export function ServicesSection() {
       <article
         key={item.id}
         data-testid="portfolio-work-card"
-        className="group w-[270px] sm:w-[300px] h-full shrink-0 snap-start rounded-xl border border-neutral-200 bg-white overflow-hidden flex flex-col justify-between transition-colors hover:border-neutral-400"
+        className="group w-[252px] sm:w-[270px] h-full shrink-0 snap-start rounded-xl border border-neutral-200 bg-white overflow-hidden flex flex-col justify-between transition-colors hover:border-neutral-400"
       >
-        <div className="relative h-[180px] w-full shrink-0 bg-neutral-100 overflow-hidden">
+        <div className="relative h-[204px] w-full shrink-0 bg-neutral-100 overflow-hidden">
           {isVideo ? (
             <video
               src={videoSrc}
@@ -149,22 +149,22 @@ export function ServicesSection() {
         </div>
 
         <div className="flex-1 min-h-0 flex flex-col justify-between">
-          <div className="px-3.5 pt-3 pb-2 overflow-hidden">
+          <div className="px-3.5 pt-2.5 pb-1.5 overflow-hidden">
             <p className="text-[11px] font-medium text-neutral-500 truncate">
               {item.serviceCategory}
             </p>
-            <h4 className="mt-0.5 font-display font-bold text-sm sm:text-[15px] text-[#111111] leading-snug line-clamp-2">
+            <h4 className="mt-0.5 font-display font-bold text-sm text-[#111111] leading-snug line-clamp-2">
               {item.title}
             </h4>
-            <p className="mt-1 text-xs text-neutral-600 leading-snug line-clamp-1">
+            <p className="mt-0.5 text-xs text-neutral-600 leading-snug line-clamp-1">
               {item.subtitle}
             </p>
-            <p className="mt-1.5 text-[11px] text-neutral-500 leading-snug line-clamp-2">
+            <p className="mt-1 text-[11px] text-neutral-500 leading-snug line-clamp-2">
               {item.specs}
             </p>
           </div>
 
-          <div className="px-3.5 py-2.5 border-t border-neutral-100 flex items-center justify-between gap-2 shrink-0">
+          <div className="px-3.5 py-2 border-t border-neutral-100 flex items-center justify-between gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setInspectedItem(item)}
@@ -322,7 +322,7 @@ export function ServicesSection() {
                         type="button"
                         onClick={() => scrollTrack(service.id, 'left')}
                         aria-label={`Scroll ${service.title} left`}
-                        className="absolute left-1.5 sm:left-2.5 top-[102px] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-[#111111] text-[#111111] hover:text-white border border-neutral-200 shadow-md flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                        className="absolute left-1.5 sm:left-2 top-[114px] -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-[#111111] text-[#111111] hover:text-white border border-neutral-200 shadow-md flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
                       >
                         <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                       </button>
@@ -330,13 +330,13 @@ export function ServicesSection() {
                         type="button"
                         onClick={() => scrollTrack(service.id, 'right')}
                         aria-label={`Scroll ${service.title} right`}
-                        className="absolute right-1.5 sm:right-2.5 top-[102px] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-[#111111] text-[#111111] hover:text-white border border-neutral-200 shadow-md flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                        className="absolute right-1.5 sm:right-2 top-[114px] -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-[#111111] text-[#111111] hover:text-white border border-neutral-200 shadow-md flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
                       >
                         <ChevronRight className="w-4 h-4" aria-hidden="true" />
                       </button>
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-14 bg-gradient-to-l from-[#FAFAFA] via-[#FAFAFA]/75 to-transparent z-10"
+                        className="pointer-events-none absolute inset-y-0 right-0 w-7 sm:w-10 bg-gradient-to-l from-[#FAFAFA]/65 via-[#FAFAFA]/20 to-transparent z-10"
                       />
                     </>
                   )}
@@ -348,7 +348,7 @@ export function ServicesSection() {
                     data-testid="production-line-track"
                     className={
                       works.length > 0
-                        ? 'h-[394px] px-4 sm:px-6 py-3 flex items-stretch gap-3.5 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+                        ? 'h-[400px] px-4 sm:px-6 py-3 flex items-stretch gap-3.5 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
                         : 'px-4 sm:px-6 py-5'
                     }
                   >
@@ -431,7 +431,7 @@ export function ServicesSection() {
                       type="button"
                       onClick={() => scrollTrack('production-videos', 'left')}
                       aria-label="Scroll Production Videos left"
-                      className="absolute left-1.5 sm:left-2.5 top-[102px] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-[#111111] text-[#111111] hover:text-white border border-neutral-200 shadow-md flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                      className="absolute left-1.5 sm:left-2 top-[114px] -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-[#111111] text-[#111111] hover:text-white border border-neutral-200 shadow-md flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
                     >
                       <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                     </button>
@@ -439,13 +439,13 @@ export function ServicesSection() {
                       type="button"
                       onClick={() => scrollTrack('production-videos', 'right')}
                       aria-label="Scroll Production Videos right"
-                      className="absolute right-1.5 sm:right-2.5 top-[102px] -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-[#111111] text-[#111111] hover:text-white border border-neutral-200 shadow-md flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+                      className="absolute right-1.5 sm:right-2 top-[114px] -translate-y-1/2 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/90 hover:bg-[#111111] text-[#111111] hover:text-white border border-neutral-200 shadow-md flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
                     >
                       <ChevronRight className="w-4 h-4" aria-hidden="true" />
                     </button>
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-14 bg-gradient-to-l from-[#FAFAFA] via-[#FAFAFA]/75 to-transparent z-10"
+                      className="pointer-events-none absolute inset-y-0 right-0 w-7 sm:w-10 bg-gradient-to-l from-[#FAFAFA]/65 via-[#FAFAFA]/20 to-transparent z-10"
                     />
                   </>
                 )}
@@ -457,7 +457,7 @@ export function ServicesSection() {
                   data-testid="production-line-track"
                   className={
                     PRODUCTION_VIDEOS.length > 0
-                      ? 'h-[394px] px-4 sm:px-6 py-3 flex items-stretch gap-3.5 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+                      ? 'h-[400px] px-4 sm:px-6 py-3 flex items-stretch gap-3.5 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
                       : 'px-4 sm:px-6 py-5'
                   }
                 >
