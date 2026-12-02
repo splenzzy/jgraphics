@@ -1,11 +1,8 @@
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { BRAND_INFO } from '../data/studioData';
 import { StudioImage } from './StudioImage';
 
-interface HeroSectionProps {
-  onRequestQuote: () => void;
-}
-
-export function HeroSection({ onRequestQuote }: HeroSectionProps) {
+export function HeroSection() {
   return (
     <section
       id="top"
@@ -37,14 +34,15 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
-              <button
-                type="button"
-                onClick={onRequestQuote}
-                className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 rounded-lg bg-[#FACC15] hover:bg-[#EAB308] text-[#111111] text-sm sm:text-base font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111111]"
+              <a
+                href={BRAND_INFO.whatsappBaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 rounded-lg bg-[#FACC15] hover:bg-[#EAB308] text-[#111111] text-sm sm:text-base font-bold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111111]"
               >
-                <span>Request a Quote</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+                <span>Book Now</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
 
               <a
                 href="#services"

@@ -1,12 +1,8 @@
 import { useState } from 'react';
-import { ChevronDown, MessageCircle } from 'lucide-react';
+import { ChevronDown, MessageCircle, Phone } from 'lucide-react';
 import { BRAND_INFO, FAQ_ITEMS } from '../data/studioData';
 
-interface FaqSectionProps {
-  onAskQuestion: () => void;
-}
-
-export function FaqSection({ onAskQuestion }: FaqSectionProps) {
+export function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
 
   const handleToggle = (id: string) => {
@@ -37,28 +33,28 @@ export function FaqSection({ onAskQuestion }: FaqSectionProps) {
                 Have custom sizing or an urgent deadline?
               </p>
               <p className="text-xs text-neutral-600 leading-relaxed">
-                Send your project specs through our quote builder or message our desk directly on{' '}
+                Message or call our production desk directly on{' '}
                 <span className="font-semibold text-[#111111] tabular-nums">
                   {BRAND_INFO.phoneDisplay}
                 </span>
                 .
               </p>
               <div className="pt-1 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={onAskQuestion}
-                  className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-[#FACC15] hover:bg-[#EAB308] text-[#111111] text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
-                >
-                  Start a Quote
-                </button>
                 <a
                   href={BRAND_INFO.whatsappBaseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111111] hover:text-[#DC2626] whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#FACC15] hover:bg-[#EAB308] text-[#111111] text-xs font-bold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  <span>Ask on WhatsApp</span>
+                  <span>Chat on WhatsApp</span>
+                </a>
+                <a
+                  href={`tel:+${BRAND_INFO.whatsappDigits}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111111] hover:text-[#DC2626] whitespace-nowrap shrink-0 tabular-nums"
+                >
+                  <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Call Studio</span>
                 </a>
               </div>
             </div>

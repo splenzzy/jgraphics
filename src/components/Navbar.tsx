@@ -1,18 +1,14 @@
 import { useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
-
-interface NavbarProps {
-  onOrderNow: () => void;
-}
+import { BRAND_INFO } from '../data/studioData';
 
 const NAV_LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Services & Work', href: '#services' },
   { label: 'Why Us', href: '#why-us' },
-  { label: 'Get a Quote', href: '#quote' },
+  { label: 'FAQ', href: '#faq' },
 ] as const;
 
-export function Navbar({ onOrderNow }: NavbarProps) {
+export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLinkClick = () => {
@@ -52,16 +48,17 @@ export function Navbar({ onOrderNow }: NavbarProps) {
           ))}
         </nav>
 
-        {/* Zone 3: Primary CTA + Mobile drawer toggle */}
+        {/* Zone 3: Primary WhatsApp CTA + Mobile drawer toggle */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onOrderNow}
-            className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#FACC15] hover:bg-[#EAB308] text-[#111111] text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111111]"
+          <a
+            href={BRAND_INFO.whatsappBaseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#FACC15] hover:bg-[#EAB308] text-[#111111] text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#111111]"
           >
-            <span>Order Now</span>
+            <span>Book Now</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-          </button>
+          </a>
 
           <button
             type="button"
@@ -92,17 +89,16 @@ export function Navbar({ onOrderNow }: NavbarProps) {
             </a>
           ))}
           <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOrderNow();
-              }}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#FACC15] hover:bg-[#EAB308] text-[#111111] text-base font-semibold transition-colors cursor-pointer"
+            <a
+              href={BRAND_INFO.whatsappBaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#FACC15] hover:bg-[#EAB308] text-[#111111] text-base font-semibold transition-colors"
             >
-              <span>Order Now</span>
+              <span>Book Now</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
         </nav>
       )}

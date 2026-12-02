@@ -32,12 +32,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-neutral-300">
               <li>
                 <a href="#services" className="hover:text-[#FACC15] transition-colors">
-                  Services
-                </a>
-              </li>
-              <li>
-                <a href="#portfolio" className="hover:text-[#FACC15] transition-colors">
-                  Recent Work
+                  Services &amp; Recent Work
                 </a>
               </li>
               <li>
@@ -46,8 +41,8 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#quote" className="hover:text-[#FACC15] transition-colors">
-                  WhatsApp Quote Builder
+                <a href="#faq" className="hover:text-[#FACC15] transition-colors">
+                  FAQ
                 </a>
               </li>
             </ul>

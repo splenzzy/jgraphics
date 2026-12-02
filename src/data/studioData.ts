@@ -1,5 +1,17 @@
+import {
+  PORTFOLIO_ITEMS as RAW_PORTFOLIO_ITEMS,
+  PRODUCTION_VIDEOS as RAW_PRODUCTION_VIDEOS,
+} from './portfolioData.js';
+
 export type PortfolioCategory =
   | 'All Work'
+  | '3D & LED Signage'
+  | 'Packaging & Bags'
+  | 'Souvenirs & Gifts'
+  | 'Print & Photo Frames'
+  | 'Production Videos';
+
+export type PortfolioServiceCategory =
   | '3D & LED Signage'
   | 'Packaging & Bags'
   | 'Souvenirs & Gifts'
@@ -31,9 +43,12 @@ export interface PortfolioItem {
   id: string;
   title: string;
   subtitle: string;
-  category: Exclude<PortfolioCategory, 'All Work'>;
+  category: PortfolioServiceCategory | 'Production Videos';
   serviceCategory: string;
-  image: string;
+  mediaType?: 'image' | 'video';
+  image?: string;
+  video?: string;
+  poster?: string;
   alt: string;
   specs: string;
 }
@@ -64,12 +79,17 @@ export const BRAND_INFO = {
   location: 'Suleja, Niger State & Abuja — Nationwide Delivery Across Nigeria',
 } as const;
 
-export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
-  'All Work',
+export const PORTFOLIO_SERVICE_CATEGORIES: PortfolioServiceCategory[] = [
   '3D & LED Signage',
   'Packaging & Bags',
   'Souvenirs & Gifts',
   'Print & Photo Frames',
+];
+
+export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
+  'All Work',
+  ...PORTFOLIO_SERVICE_CATEGORIES,
+  'Production Videos',
 ];
 
 export const SERVICES: ServiceItem[] = [
@@ -174,107 +194,12 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
-export const PORTFOLIO_ITEMS: PortfolioItem[] = [
-  {
-    id: 'kingzcut-led-sign',
-    title: '3D Acrylic & LED Wall Sign',
-    subtitle: 'Kingzcut Fashion — Interior Reception Plaque',
-    category: '3D & LED Signage',
-    serviceCategory: '3D Signage & LED Wall Signs',
-    image: '/assets/aistudio/Screenshot_20261130-005430_WhatsApp_94072d9c.png',
-    alt: 'Technician installing a glowing gold backlit circular 3D acrylic LED wall sign for Kingzcut Fashion on a marble reception wall',
-    specs: 'Laser-cut mirror gold acrylic · Warm halo LEDs · Chrome standoff mounts',
-  },
-  {
-    id: 'nguru-plaza-signage',
-    title: 'Outdoor 3D Shopfront Signage',
-    subtitle: 'Nguru Nice Plaza — IBB Market, Suleja',
-    category: '3D & LED Signage',
-    serviceCategory: '3D Signage & LED Wall Signs',
-    image: '/assets/aistudio/Screenshot_20261130-005450_WhatsApp_55e24402.png',
-    alt: 'Large fabricated white and black 3D channel letter plaza signs for Nguru Nice Plaza laid out prior to installation',
-    specs: 'Heavy-gauge ACP backing · Raised 3D channel lettering · Weatherproof finish',
-  },
-  {
-    id: 'malish-fashion-3d',
-    title: 'Illuminated 3D Channel Letter Fascia',
-    subtitle: 'Malish Fashion House — Custom Crown Emblem',
-    category: '3D & LED Signage',
-    serviceCategory: '3D Signage & LED Wall Signs',
-    image: '/assets/aistudio/Screenshot_20261130-005442_WhatsApp_6dab7bc9.png',
-    alt: 'Black and gold 3D channel letter shopfront signboard for Malish Fashion House featuring a circular crown emblem',
-    specs: 'Gloss black composite · Amber-gold 3D acrylic faces · Integrated WhatsApp details',
-  },
-  {
-    id: 'grand-pavilion-pylon',
-    title: 'Freestanding 3D Pylon & Event Totem',
-    subtitle: 'Grand Pavilion Event Centre — Suleja',
-    category: '3D & LED Signage',
-    serviceCategory: '3D Signage & LED Wall Signs',
-    image: '/assets/aistudio/Screenshot_20261129-194815_WhatsApp_dacd56cb.png',
-    alt: 'Tall purple and white freestanding 3D directional pylon signboard for Grand Pavilion Event Centre',
-    specs: 'Structural steel core · Dimensional top crest · Multi-panel directory layout',
-  },
-  {
-    id: 'hushpearl-pouches',
-    title: 'Custom Skincare Zip-Lock Pouches',
-    subtitle: 'HushPearl Essential Secrets — Abuja',
-    category: 'Packaging & Bags',
-    serviceCategory: 'Product Packaging & Pouches',
-    image: '/assets/aistudio/Screenshot_20261130-005602_WhatsApp_388b9bc4.png',
-    alt: 'Rows of custom printed yellow, lilac, and white zip-lock skincare pouches for HushPearl Essential Secrets',
-    specs: 'Resealable barrier pouches · Sharp single-ink & full-color branding · Multiple SKUs',
-  },
-  {
-    id: 'teemah-luxury-bags',
-    title: 'Luxury Boutique Carrier Bags',
-    subtitle: 'Teemah Luxury Hair’s — Gloss Laminated',
-    category: 'Packaging & Bags',
-    serviceCategory: 'Luxury Paper & Gift Bags',
-    image: '/assets/aistudio/Screenshot_20261130-005539_WhatsApp_707f24cb.png',
-    alt: 'Purple full-color laminated luxury boutique carrier bags with black braided rope handles for Teemah Luxury Hairs',
-    specs: '300gsm art card · High-gloss lamination · Reinforced braided rope handles',
-  },
-  {
-    id: 'marian-emmanuel-bags',
-    title: 'Wedding Souvenir Gift Bags',
-    subtitle: 'Marian & Emmanuel — Custom Photo Print',
-    category: 'Souvenirs & Gifts',
-    serviceCategory: 'Luxury Paper & Gift Bags',
-    image: '/assets/aistudio/Screenshot_20261130-005459_WhatsApp_db7e0df9.png',
-    alt: 'Custom printed wedding souvenir paper gift bag featuring couple portrait and Together Forever typography',
-    specs: 'Full-bleed CMYK print · Custom side photo strip · Twisted cord handles',
-  },
-  {
-    id: 'moses-faith-jotters',
-    title: 'Wedding Souvenir Spiral Jotters',
-    subtitle: 'Moses & Faith — Celebration of Love',
-    category: 'Souvenirs & Gifts',
-    serviceCategory: 'Wedding & Event Programs',
-    image: '/assets/aistudio/Screenshot_20261130-005529_WhatsApp_2c5561ed.png',
-    alt: 'Custom purple and gold wedding souvenir spiral-bound jotter and celebration booklet for Moses and Faith',
-    specs: 'Double-loop wire-O binding · Matte/gloss laminated covers · 80 ruled inner sheets',
-  },
-  {
-    id: 'haseenarh-gift-set',
-    title: 'Branded Insulated Tumbler & Gift Box',
-    subtitle: 'Haseenarh — Personalized Keepsake Set',
-    category: 'Souvenirs & Gifts',
-    serviceCategory: 'Custom Tumblers, Mugs & Gifts',
-    image: '/assets/aistudio/Screenshot_20261130-005511_WhatsApp_4211a001.png',
-    alt: 'Personalized pink insulated tumbler, photo ceramic mug, branded sleep mask, and hot-pink gift box for Haseenarh',
-    specs: 'UV/Vinyl tumbler branding · Sublimation ceramic mug · Custom rigid gift box',
-  },
-  {
-    id: 'frameless-photo-board',
-    title: 'Frameless Mounted Photo Portrait',
-    subtitle: 'High-Definition Laminated Wall Art',
-    category: 'Print & Photo Frames',
-    serviceCategory: 'Frameless Photo Boards',
-    image: '/assets/aistudio/Screenshot_20261130-005420_WhatsApp_9ee38071.png',
-    alt: 'Hand holding a vibrant glossy frameless mounted photo portrait board with circular inset details',
-    specs: 'Archival pigment print · Moisture-sealed gloss lamination · Solid MDF mount',
-  },
+export const PORTFOLIO_ITEMS: PortfolioItem[] = RAW_PORTFOLIO_ITEMS as PortfolioItem[];
+export const PRODUCTION_VIDEOS: PortfolioItem[] = [
+  ...(RAW_PRODUCTION_VIDEOS as PortfolioItem[]),
+  ...PORTFOLIO_ITEMS.filter(
+    (item) => item.mediaType === 'video' || Boolean(item.video?.endsWith('.mp4'))
+  ),
 ];
 
 export const WHY_CHOOSE_PILLARS: WhyChoosePillar[] = [
