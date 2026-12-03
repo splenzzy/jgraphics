@@ -34,7 +34,7 @@ test('buildServiceWhatsAppUrl includes service name and optional project title',
 
 test('filterPortfolioItems returns all items for All Work and filters specific categories', () => {
   const all = filterPortfolioItems(PORTFOLIO_ITEMS, 'All Work');
-  assert.equal(all.length, 77);
+  assert.equal(all.length, 78);
 
   const signage = filterPortfolioItems(PORTFOLIO_ITEMS, '3D & LED Signage');
   assert.equal(signage.length, 9);
@@ -110,7 +110,7 @@ test('getWorksForProductionLine groups every delivered work under its matching p
     'Posters, Flyers & Banners',
     SERVICES
   );
-  assert.equal(posterWorks.length, 8);
+  assert.equal(posterWorks.length, 9);
 
   const totalGrouped = SERVICES.reduce(
     (sum, s) => sum + getWorksForProductionLine(PORTFOLIO_ITEMS, s.title, SERVICES).length,

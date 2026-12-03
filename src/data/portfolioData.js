@@ -854,6 +854,17 @@ export const PORTFOLIO_ITEMS = [
     alt: 'Custom natural brown kraft paper spice packaging box for Flora and Spice with leaf-shaped die-cut display window',
     specs: '350gsm natural brown kraft board · Leaf-shaped die-cut acetate window · Crisp botanical flexo/offset print',
   },
+  {
+    id: 'jgraphics-commercial-printing-services-poster',
+    title: 'High Quality Printing Services Promo Poster',
+    subtitle: 'J Graphics — Commercial Print & Branding Flyer',
+    category: 'Print & Photo Frames',
+    serviceCategory: 'Posters, Flyers & Banners',
+    mediaType: 'image',
+    image: '/assets/aistudio/whatsapp-dp-2348122565418_59f6b355.jpg',
+    alt: 'Full-color J Graphics promotional printing services poster listing visiting cards, flyers, brochures, banners, and letterheads alongside a CMYK printer',
+    specs: 'Full-bleed gloss art poster · Vivid CMYK color ink splash artwork · Vertical promo layout',
+  },
 ];
 
 /**
