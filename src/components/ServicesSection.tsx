@@ -13,6 +13,7 @@ import {
   Image as ImageIcon,
   Lightbulb,
   Package,
+  Printer,
   ShoppingBag,
   Tag,
   X,
@@ -43,6 +44,7 @@ const ICON_MAP: Record<ServiceIconKey, typeof Lightbulb> = {
   'credit-card': CreditCard,
   flag: Flag,
   tag: Tag,
+  printer: Printer,
 };
 
 const ACCENT_STRIPE_MAP: Record<ServiceItem['accentColor'], string> = {
@@ -359,7 +361,7 @@ export function ServicesSection() {
                         <div>
                           <p className="text-xs font-medium text-neutral-500">{service.title}</p>
                           <h4 className="mt-1 font-display font-bold text-base sm:text-lg text-[#111111]">
-                            Custom Studio Production &amp; Bulk Print Runs
+                            On-Demand {service.title} Production
                           </h4>
                           <p className="mt-1 text-xs sm:text-sm text-neutral-600 max-w-xl">
                             {service.description} Request recent print samples, paper weights, and

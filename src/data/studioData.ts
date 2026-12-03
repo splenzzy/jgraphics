@@ -26,7 +26,8 @@ export type ServiceIconKey =
   | 'image'
   | 'credit-card'
   | 'flag'
-  | 'tag';
+  | 'tag'
+  | 'printer';
 
 export interface ServiceItem {
   id: string;
@@ -192,6 +193,17 @@ export const SERVICES: ServiceItem[] = [
     portfolioCategory: 'Packaging & Bags',
     quantityHint: 'e.g., 1,000 waterproof bottle labels',
     accentColor: 'yellow',
+  },
+  {
+    id: 'bulk-print-runs',
+    number: '10',
+    title: 'Custom Studio Production & Bulk Print Runs',
+    description:
+      'High-volume screen printing, branded corporate T-shirts, custom event lanyards, Pantone color proofing, and wide-format press runs.',
+    icon: 'printer',
+    portfolioCategory: 'Print & Photo Frames',
+    quantityHint: 'e.g., 100 branded tees & event lanyards',
+    accentColor: 'cyan',
   },
 ];
 

@@ -11,7 +11,7 @@ interface StudioImageProps {
 }
 
 function getWebpSource(src: string): string | null {
-  if (src.startsWith('/assets/aistudio/') && src.endsWith('.png')) {
+  if (src.startsWith('/assets/aistudio/Screenshot_') && src.endsWith('.png')) {
     return src.replace('/assets/aistudio/', '/assets/optimized/').replace(/\.png$/, '.webp');
   }
   return null;

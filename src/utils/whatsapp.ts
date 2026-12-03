@@ -49,12 +49,15 @@ export function detectProductionLineTitle(
     return exactMatch.title;
   }
 
-  const text = `${item.serviceCategory} ${item.category} ${item.title} ${item.subtitle} ${item.specs}`.toLowerCase();
+  const text = `${item.serviceCategory} ${item.title} ${item.subtitle} ${item.specs}`.toLowerCase();
 
   if (/3d|led|signage|signboard|pylon|fascia|lightbox|channel letter/.test(text)) {
     return '3D Signage & LED Wall Signs';
   }
-  if (/pouch|zip-lock|ziplock|sachet|packaging box/.test(text)) {
+  if (/visiting card|business card|calling card|letterhead|stationery|envelope|receipt|invoice/.test(text)) {
+    return 'Visiting Cards & Letterheads';
+  }
+  if (/pouch|zip-lock|ziplock|sachet|packaging box|kraft.*box|gusset|stand-up|stand up|barrier|folding carton/.test(text)) {
     return 'Product Packaging & Pouches';
   }
   if (/bag|carrier bag|gift bag|tote/.test(text)) {
@@ -69,14 +72,14 @@ export function detectProductionLineTitle(
   if (/frameless|photo board|portrait|mdf|acrylic plaque|display board/.test(text)) {
     return 'Frameless Photo Boards';
   }
-  if (/visiting card|business card|letterhead|receipt|invoice/.test(text)) {
-    return 'Visiting Cards & Letterheads';
-  }
   if (/poster|flyer|banner|roll-up|flex/.test(text)) {
     return 'Posters, Flyers & Banners';
   }
   if (/sticker|label|decal/.test(text)) {
     return 'Custom Stickers & Labels';
+  }
+  if (/screen print|silk-screen|silkscreen|lanyard|pantone|carousel|bulk print|wide-format.*press|roll-to-roll/.test(text)) {
+    return 'Custom Studio Production & Bulk Print Runs';
   }
 
   const fallback = services.find((service) => service.portfolioCategory === item.category);

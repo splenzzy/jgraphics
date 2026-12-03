@@ -34,7 +34,7 @@ test('buildServiceWhatsAppUrl includes service name and optional project title',
 
 test('filterPortfolioItems returns all items for All Work and filters specific categories', () => {
   const all = filterPortfolioItems(PORTFOLIO_ITEMS, 'All Work');
-  assert.equal(all.length, 41);
+  assert.equal(all.length, 77);
 
   const signage = filterPortfolioItems(PORTFOLIO_ITEMS, '3D & LED Signage');
   assert.equal(signage.length, 9);
@@ -54,7 +54,7 @@ test('getWorksForProductionLine groups every delivered work under its matching p
     'Product Packaging & Pouches',
     SERVICES
   );
-  assert.equal(pouchWorks.length, 1);
+  assert.equal(pouchWorks.length, 6);
 
   const bagWorks = getWorksForProductionLine(
     PORTFOLIO_ITEMS,
@@ -84,12 +84,33 @@ test('getWorksForProductionLine groups every delivered work under its matching p
   );
   assert.equal(boardWorks.length, 11);
 
+  const visitingCardWorks = getWorksForProductionLine(
+    PORTFOLIO_ITEMS,
+    'Visiting Cards & Letterheads',
+    SERVICES
+  );
+  assert.equal(visitingCardWorks.length, 7);
+
   const stickerApparelWorks = getWorksForProductionLine(
     PORTFOLIO_ITEMS,
     'Custom Stickers & Labels',
     SERVICES
   );
-  assert.equal(stickerApparelWorks.length, 1);
+  assert.equal(stickerApparelWorks.length, 9);
+
+  const bulkPrintWorks = getWorksForProductionLine(
+    PORTFOLIO_ITEMS,
+    'Custom Studio Production & Bulk Print Runs',
+    SERVICES
+  );
+  assert.equal(bulkPrintWorks.length, 8);
+
+  const posterWorks = getWorksForProductionLine(
+    PORTFOLIO_ITEMS,
+    'Posters, Flyers & Banners',
+    SERVICES
+  );
+  assert.equal(posterWorks.length, 8);
 
   const totalGrouped = SERVICES.reduce(
     (sum, s) => sum + getWorksForProductionLine(PORTFOLIO_ITEMS, s.title, SERVICES).length,
@@ -114,6 +135,38 @@ test('detectProductionLineTitle infers matching line from keywords when serviceC
     SERVICES
   );
   assert.equal(inferred, 'Posters, Flyers & Banners');
+
+  const inferredStationery = detectProductionLineTitle(
+    {
+      id: 'sample-stationery',
+      title: 'Corporate Stationery & Calling Card Kit',
+      subtitle: 'A4 Letterhead, Envelopes & Branded Mug Pack',
+      category: 'Print & Photo Frames',
+      serviceCategory: 'Print',
+      mediaType: 'image',
+      image: '/stationery.jpg',
+      alt: 'Sample stationery',
+      specs: '100gsm letterhead & 350gsm visiting cards',
+    },
+    SERVICES
+  );
+  assert.equal(inferredStationery, 'Visiting Cards & Letterheads');
+
+  const inferredPackaging = detectProductionLineTitle(
+    {
+      id: 'sample-kraft-box',
+      title: 'Die-Cut Kraft Spice Box & Stand-Up Pouches',
+      subtitle: 'Retail Barrier Packaging',
+      category: 'Packaging & Bags',
+      serviceCategory: 'Packaging',
+      mediaType: 'image',
+      image: '/box.jpg',
+      alt: 'Sample packaging box',
+      specs: '350gsm kraft folding carton with clear window',
+    },
+    SERVICES
+  );
+  assert.equal(inferredPackaging, 'Product Packaging & Pouches');
 });
 
 test('PRODUCTION_VIDEOS exposes all unique studio MP4 clips with valid service categories', () => {
@@ -123,14 +176,21 @@ test('PRODUCTION_VIDEOS exposes all unique studio MP4 clips with valid service c
   assert.ok(PRODUCTION_VIDEOS.every((clip) => SERVICES.some((s) => s.title === clip.serviceCategory)));
 });
 
-test('PORTFOLIO_ITEMS all define descriptive alt text for image search indexing', () => {
+test('PORTFOLIO_ITEMS all define descriptive alt text and existing local media files', () => {
   assert.ok(PORTFOLIO_ITEMS.length > 0);
+  const rootDir = process.cwd();
   for (const item of PORTFOLIO_ITEMS) {
     assert.equal(typeof item.alt, 'string');
     assert.ok(
       item.alt.trim().length >= 15,
       `Expected descriptive alt text (>= 15 chars) for portfolio item ${item.id}`
     );
+    if (item.image) {
+      assert.ok(
+        fs.existsSync(path.join(rootDir, 'public', item.image.slice(1))),
+        `Expected image asset to exist on disk for ${item.id}: ${item.image}`
+      );
+    }
   }
 });
 
