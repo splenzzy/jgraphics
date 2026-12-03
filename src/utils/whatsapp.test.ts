@@ -10,7 +10,7 @@ import {
   getWorksForProductionLine,
   isVideoItem,
 } from './whatsapp';
-import { PORTFOLIO_ITEMS, PRODUCTION_VIDEOS, SERVICES } from '../data/studioData';
+import { BRAND_INFO, PORTFOLIO_ITEMS, PRODUCTION_VIDEOS, SERVICES } from '../data/studioData';
 
 test('buildWhatsAppUrl generates properly encoded wa.me URL with or without message', () => {
   assert.equal(buildWhatsAppUrl('2348122565418'), 'https://wa.me/2348122565418');
@@ -134,8 +134,11 @@ test('PORTFOLIO_ITEMS all define descriptive alt text for image search indexing'
   }
 });
 
-test('SEO assets (robots.txt, sitemap.xml, index.html metadata and JSON-LD) are valid for Search Console', () => {
+test('SEO assets (robots.txt, sitemap.xml, index.html metadata and JSON-LD) and brand logo are valid', () => {
   const rootDir = process.cwd();
+  assert.equal(BRAND_INFO.logoPath, '/assets/aistudio/1796261775379_2_0663a357.png');
+  assert.ok(fs.existsSync(path.join(rootDir, 'public', BRAND_INFO.logoPath.slice(1))));
+
   const robotsTxt = fs.readFileSync(path.join(rootDir, 'public/robots.txt'), 'utf8');
   assert.match(robotsTxt, /User-agent:\s*\*/);
   assert.match(robotsTxt, /Allow:\s*\//);
@@ -149,6 +152,7 @@ test('SEO assets (robots.txt, sitemap.xml, index.html metadata and JSON-LD) are 
   const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
   assert.match(indexHtml, /<title>J Graphics — Commercial Print, Packaging &amp; 3D Signage<\/title>/);
   assert.match(indexHtml, /<link rel="canonical" href="https:\/\/jgraphics\.vercel\.app\/" \/>/);
+  assert.match(indexHtml, /rel="icon"[\s\S]*1796261775379_2_0663a357\.png/);
   assert.match(indexHtml, /property="og:image"[\s\S]*https:\/\/jgraphics\.vercel\.app\/portfolio\//);
   assert.match(indexHtml, /name="twitter:card" content="summary_large_image"/);
 
@@ -158,6 +162,7 @@ test('SEO assets (robots.txt, sitemap.xml, index.html metadata and JSON-LD) are 
   assert.deepEqual(schema['@type'], ['LocalBusiness', 'ProfessionalService']);
   assert.equal(schema.name, 'J Graphics');
   assert.equal(schema.url, 'https://jgraphics.vercel.app/');
+  assert.equal(schema.logo, 'https://jgraphics.vercel.app/assets/aistudio/1796261775379_2_0663a357.png');
   assert.equal(schema.address?.addressLocality, 'Suleja');
   assert.equal(schema.address?.addressRegion, 'Niger State');
   assert.equal(schema.address?.addressCountry, 'NG');

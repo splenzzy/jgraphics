@@ -8,15 +8,18 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">
-            <div className="inline-flex items-center gap-2.5 text-xl font-display font-extrabold tracking-tight text-white">
-              <span>{BRAND_INFO.name}</span>
-              <span className="inline-flex items-center gap-1" aria-hidden="true">
-                <span className="w-2 h-2 rounded-full bg-[#06B6D4]" />
-                <span className="w-2 h-2 rounded-full bg-[#EC4899]" />
-                <span className="w-2 h-2 rounded-full bg-[#FACC15]" />
-                <span className="w-2 h-2 rounded-full bg-white" />
-              </span>
-            </div>
+            <a
+              href="#top"
+              className="inline-flex items-center rounded-lg bg-white px-3 py-1.5 shadow-xs transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]"
+            >
+              <img
+                src={BRAND_INFO.logoPath}
+                alt={BRAND_INFO.name}
+                width={865}
+                height={500}
+                className="h-11 w-auto object-contain"
+              />
+            </a>
             <p className="text-sm text-neutral-300 leading-relaxed max-w-sm">
               {BRAND_INFO.tagline}
             </p>

@@ -31,18 +31,18 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-line Brand Wordmark with subtle CMYK registration accent */}
+          {/* Zone 1: Brand Logo */}
           <a
             href="#top"
-            className="inline-flex items-center gap-2.5 text-xl font-display font-extrabold tracking-tight text-[#111111] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-sm"
+            className="inline-flex items-center shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-sm"
           >
-            <span>J Graphics</span>
-            <span className="inline-flex items-center gap-1" aria-hidden="true">
-              <span className="w-2 h-2 rounded-full bg-[#06B6D4]" />
-              <span className="w-2 h-2 rounded-full bg-[#EC4899]" />
-              <span className="w-2 h-2 rounded-full bg-[#FACC15]" />
-              <span className="w-2 h-2 rounded-full bg-[#111111]" />
-            </span>
+            <img
+              src={BRAND_INFO.logoPath}
+              alt={BRAND_INFO.name}
+              width={865}
+              height={500}
+              className="h-11 sm:h-12 w-auto object-contain"
+            />
           </a>
 
           {/* Zone 2: Clean single-line nav links */}
@@ -100,9 +100,19 @@ export function Navbar() {
           >
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-neutral-200">
-                <span className="font-display font-extrabold text-base text-[#111111]">
-                  Quick Links
-                </span>
+                <a
+                  href="#top"
+                  onClick={handleLinkClick}
+                  className="inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-sm"
+                >
+                  <img
+                    src={BRAND_INFO.logoPath}
+                    alt={BRAND_INFO.name}
+                    width={865}
+                    height={500}
+                    className="h-9 w-auto object-contain"
+                  />
+                </a>
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}

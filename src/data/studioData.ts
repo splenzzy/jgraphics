@@ -71,6 +71,7 @@ export interface FaqItem {
 
 export const BRAND_INFO = {
   name: 'J Graphics',
+  logoPath: '/assets/aistudio/1796261775379_2_0663a357.png',
   phoneDisplay: '+234 812 256 5418',
   whatsappDigits: '2348122565418',
   whatsappBaseUrl: 'https://wa.me/2348122565418',
